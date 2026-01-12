@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Architecture Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="mode-toggle">BLUEPRINT MODE: OFF</button>  
+<header>
+    <section class="intro">
+        <div class="intro-stickers">
+            <img src="images/stickers/1.png" class="intro-sticker st1" alt="sticker1">
+            <img src="images/stickers/2.png" class="intro-sticker st2" alt="sticker2">
+            <img src="images/stickers/3.png" class="intro-sticker st3" alt="sticker3">
+        </div>
+
+        <p class="intro-title">INTRO</p>
+
+        <p class="typewriter" id="line1"></p>
+
+        <p class="intro-meta">
+            Istanbul · Architecture · Portfolio
+        </p>
+    </section>
+
+    <h1>MY ARCHITECTURE PORTFOLIO</h1>
+    <p>Selected Works</p>
+</header>
+
+<main class="projects">
+    <div class="project" data-project="project1" style="cursor: pointer;">
+        <img src="images/project1/1.jpg" alt="Library Project, Moda">
+        <p>Library Project, Moda</p>
+    </div>
+
+    <div class="project" data-project="project2" style="cursor: pointer;">
+        <img src="images/project2/1.jpg" alt="Co-Work Center Project, Cibali">
+        <p>Co-Work Center Project, Cibali</p>
+    </div>
+
+    <div class="project" data-project="project3" style="cursor: pointer;">
+        <img src="images/project3/1.jpg" alt="Furniture Designs">
+        <p>Furniture Designs</p>
+    </div>
+</main>
+
+<div id="modal" class="hidden">
+    <span id="close" style="cursor: pointer;">X</span>
+    <div id="modal-gallery"></div>
+</div>
+
+<script src="script.js"></script>
+<div id="image-viewer" class="hidden">
+    <span id="image-close">&times;</span>
+    <img id="viewer-img" src="" alt="Büyük Görsel">
+</div>
+</body>
+</html>
+
+

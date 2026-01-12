@@ -1,0 +1,199 @@
+/* GENEL AYARLAR */
+body {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    background-color: #1e1e1e;
+    color: #f1f1f1;
+    overflow-x: hidden;
+}
+
+/* HEADER & INTRO */
+header {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #2b2b2b, #1e1e1e);
+    border-bottom: 4px solid #00ff00;
+    position: relative;
+    z-index: 2;
+}
+
+h1 { color: #00ff00; margin-top: 20px; }
+
+.intro {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+    border: 2px dashed #00ff00;
+    background: #121212;
+    position: relative;
+    z-index: 5;
+}
+
+/* TYPEWRITER */
+.typewriter {
+    display: block;
+    white-space: pre-wrap;
+    border-right: 2px solid #00ff00;
+    min-height: 1.2em;
+    color: #f1f1f1;
+}
+
+/* PROJELER IZGARASI (ANA SAYFA) */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 30px;
+    position: relative;
+    z-index: 5;
+}
+
+.project img {
+    width: 100%;
+    border: 4px solid #00ff00;
+    filter: grayscale(100%);
+    transition: 0.3s;
+}
+
+.project:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+/* MODAL & GALERİ DİZİLİMİ */
+#modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+#modal.visible { display: flex !important; }
+
+#modal-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 25px;
+    padding: 40px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* GALERİDEKİ RESİMLER (İSTEDİĞİN DİKDÖRTGENLER) */
+.gallery-thumb {
+    width: 100%;           
+    aspect-ratio: 16 / 9;  
+    object-fit: scale-down;    
+    object-position: center; 
+    border: 4px solid #00ff00;
+    filter: grayscale(100%);   
+    cursor: zoom-in;
+    transition: all 0.3s ease;
+    background-color: #000; /* Boşluklar için siyah zemin */
+}
+
+.gallery-thumb:hover {
+    filter: grayscale(0%);
+    transform: scale(1.05) rotate(0deg); /* 1.5 çok büyük gelebilir, 1.05 daha dengeli */
+    border-color: #00ff00;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+}
+
+/* BÜYÜTEÇ (TAM EKRAN) */
+#image-viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.98);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+#image-viewer.visible { display: flex !important; }
+
+#viewer-img {
+    max-width: 90%;
+    max-height: 90vh;
+    border: 2px solid #ffffff;
+}
+
+/* KAPATMA VE BUTONLAR */
+#close, #image-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: #00ff00;
+    cursor: pointer;
+}
+
+#mode-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 10002;
+    background: transparent;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    padding: 8px 12px;
+    font-family: "Courier New", monospace;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* BLUEPRINT (OZALİT) MODU ÖZEL AYARLARI */
+body.blueprint-mode {
+    background-color: #003366 !important;
+    color: #ffffff !important;
+}
+
+body.blueprint-mode header {
+    background: #004080 !important;
+    border-bottom: 4px solid #71d0ff !important;
+}
+
+/* Tüm Yeşil Elemanları Açık Maviye Çevir */
+body.blueprint-mode h1,
+body.blueprint-mode .intro-title,
+body.blueprint-mode #close,
+body.blueprint-mode #image-close,
+body.blueprint-mode #mode-toggle,
+body.blueprint-mode .typewriter {
+    color: #71d0ff !important;
+    border-color: #71d0ff !important;
+}
+
+body.blueprint-mode .intro, 
+body.blueprint-mode .project img,
+body.blueprint-mode #viewer-img,
+body.blueprint-mode .gallery-thumb { /* GALERİ ÇERÇEVELERİ BURADA DEĞİŞİYOR */
+    border-color: #ffffff !important;
+}
+
+body.blueprint-mode .gallery-thumb:hover {
+    border-color: #71d0ff !important; /* Hover'da daha parlak olsun */
+    box-shadow: 0 0 15px rgba(113, 208, 255, 0.4);
+}
+
+body.blueprint-mode .intro {
+    background: #00264d !important;
+}
+
+.hidden { display: none !important; }
+
+/* STICKERS */
+.intro-stickers { position: absolute; inset: 0; pointer-events: none; }
+.intro-sticker { position: absolute; width: 60px; animation: float 6s infinite ease-in-out; }
+.st1 { top: -30px; left: -30px; }
+.st2 { bottom: -30px; right: -30px; }
+.st3 { top: 20%; right: -60px; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
